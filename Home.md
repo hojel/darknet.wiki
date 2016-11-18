@@ -12,12 +12,19 @@ If you want all images in one folder, you should follow direction in [here](http
 
 #### Run
 
-train
+__train__
 ```Shell
 ./darknet classifier train cfg/ilsvrc2012.dataset cfg/darknet.train.cfg
 ``` 
 
-test
+__train from pretrained model__
+```Shell
+./darknet partial cfg/darknet.cfg darknet.weights darknet.conv.weights 14   # cut off net 14 & above and reset counter
+./darknet classifier train cfg/ilsvrc2012.dataset cfg/darknet.pt.cfg darknet.conv.weights
+``` 
+learning rate should be small in this case
+
+__test__
 ```Shell
 ./darknet classifier predict cfg/ilsvrc2012.dataset cfg/darknet.cfg darknet.weights data/eagle.jpg
 ``` 
